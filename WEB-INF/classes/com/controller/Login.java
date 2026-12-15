@@ -13,7 +13,7 @@ public class Login extends HttpServlet{
 	
 	private boolean checkUser(String user, String password){
 		try{
-			Connection conn = DriverManager.getConnection("jdbc:postgresql://localhost:5433/application","sharmila", "***REMOVED***");
+			Connection conn = com.db.DbConfig.getConnection();
             String query = "select username, password from users where username=? and password=?;";
         	PreparedStatement stmt = conn.prepareStatement(query);
         	stmt.setString(1,user);
@@ -32,7 +32,7 @@ public class Login extends HttpServlet{
 	
 	private int getUserId(String user, String pass){
 		try{
-			Connection conn = DriverManager.getConnection("jdbc:postgresql://localhost:5433/application","sharmila", "***REMOVED***");
+			Connection conn = com.db.DbConfig.getConnection();
             String query = "select id from users where username=? and password=?;";
         	PreparedStatement stmt = conn.prepareStatement(query);
         	stmt.setString(1,user);

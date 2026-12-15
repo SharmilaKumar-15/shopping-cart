@@ -23,7 +23,7 @@ public class Shopping{
           try{
                Class.forName("org.postgresql.Driver");
 
-               c = DriverManager.getConnection("jdbc:postgresql://localhost:5433/application","sharmila", "***REMOVED***");   
+               c = com.db.DbConfig.getConnection();   
 
                sql = "CREATE TABLE IF NOT EXISTS ITEMS";
                sql+= "(itemID BigSerial primary key ,";

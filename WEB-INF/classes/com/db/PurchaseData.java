@@ -10,7 +10,7 @@ public class PurchaseData{
 	PreparedStatement stmt;
 	public PurchaseData(){
 		try{
-			this.conn = DriverManager.getConnection("jdbc:postgresql://localhost:5433/application","sharmila", "***REMOVED***");
+			this.conn = com.db.DbConfig.getConnection();
        	}catch(Exception e){
        		System.out.println(e);
        	}

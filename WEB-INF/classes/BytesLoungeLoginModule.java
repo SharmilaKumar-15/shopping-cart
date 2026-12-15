@@ -104,7 +104,7 @@ public class BytesLoungeLoginModule implements LoginModule {
 		try
 		{
 			Class.forName("org.postgresql.Driver");
-			Connection c = DriverManager.getConnection("jdbc:postgresql://localhost:5433/yugi","postgres","***REMOVED***");
+			Connection c = com.db.DbConfig.getAuthConnection();
         	String Query = "SELECT PASSWORD,FULLNAME FROM USERS WHERE USERNAME=?;";
         	prepareStmt = c.prepareStatement(Query);
         	prepareStmt.setString(1,userName);
